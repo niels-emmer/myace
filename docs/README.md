@@ -64,6 +64,9 @@ depth, it links here.
   **unbuilt** design: a public URL an agent can fetch to install a pack,
   including the payload format and why it is not possible with today's
   setup-scoped, authenticated compile routes.
+  [`plans/pack-impact-check.md`](plans/pack-impact-check.md) is a **planned,
+  unbuilt** CI job that comments on content PRs with what merging would do to
+  live packs (added, removed or renamed items, metadata changes).
 
 ## Keeping this up to date
 
