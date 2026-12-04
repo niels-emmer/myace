@@ -367,7 +367,9 @@ Usage: `docker compose -f docker-compose.yml -f docker-compose.<layer>.yml up -d
   through the forced major's changelog plus `npm run lint`/`vitest`/`build`).
   There is no `npm audit` gate in CI, so that proof is the verification.
   Never remove an existing override; it re-opens the alert it was added to
-  close. See
+  close, and keep its floor at the newest patched release — `minimatch`'s pin
+  went `11.0.1` → `11.0.7` because a later advisory covered `11.0.0`–`11.0.6`.
+  See
   [debugging.md](docs/debugging.md#a-dependabot-security-alert-on-a-transitive-frontend-dependency-wont-clear).
 
 ### 11. Artifact Response Serialization
