@@ -410,8 +410,10 @@ used in JSX but missing from the emitted CSS is the silent-failure mode.
 the next scan, even though a patched version of that package exists. Three
 live examples are pinned in `frontend/package.json`'s `overrides`:
 `brace-expansion` (patched at `5.0.12`), `postcss-selector-parser` (patched
-at `7.1.6`) and `minimatch` (patched at `11.0.1`, advisory
-`GHSA-g3hv-75wg-m249` / CVE-2026-118764).
+at `7.1.6`) and `minimatch` (floor now `11.0.7`: the original globparts-DoS
+`GHSA-g3hv-75wg-m249` / CVE-2026-118764 was patched at `11.0.1`, but
+`11.0.0`–`11.0.6` then regressed on wildcard-pattern compile time
+(`GHSA-cf2h-pxjq-68xw` / CVE-2026-140008, patched at `11.0.7`)).
 
 **Cause — this comes in two shapes:**
 
@@ -450,6 +452,11 @@ for you — there is no `npm audit` gate — so prove it locally:
 3. `npm run lint` and `npx vitest run`. Lint is real evidence here, not a
    formality: it globs every source file, so an ignore-pattern regression
    from the forced major shows up as `dist/` being linted instead of skipped.
+
+Keep the pin at the **newest** patched release, not the first one that closed
+an alert: `minimatch` was pinned at `11.0.1`, then needed `11.0.7` once a
+later advisory covered `11.0.0`–`11.0.6` — a second round trip for the same
+package.
 
 Do not delete the `overrides` block as cruft: removing it re-resolves the
 parent's `^6`/`^10` range and re-opens the alert it was added to close.
