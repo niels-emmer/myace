@@ -70,7 +70,7 @@ scripts/compile_backend_lock.sh
 The `Backend (lockfile drift)` CI job fails if the lock no longer matches
 `pyproject.toml`. Dependabot's backend PRs edit `pyproject.toml`, so they need
 the same regeneration before they go green. Never hand-edit the lock. See
-[AGENTS.md rule 46](AGENTS.md#46-backend-dependencies-are-locked-with-a-committed-constraints-file).
+[AGENTS.md rule 46](AGENTS.md#46-backend-dependencies-are-locked).
 
 ## Conventions
 

@@ -373,7 +373,7 @@ A backend rebuild is now reproducible: `backend/constraints.txt` pins every
 Python dependency (direct and transitive) to an exact version, and both the
 image and CI install through it (`pip install ... -c constraints.txt`). It is
 regenerated with `scripts/compile_backend_lock.sh` (see
-[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked-with-a-committed-constraints-file)).
+[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked)).
 What the lock does **not** cover is the base image (`FROM python:X-slim`) and
 the OS packages installed with `apt-get` — those still move when their tag or
 package index does.

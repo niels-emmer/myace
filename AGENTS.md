@@ -1673,7 +1673,7 @@ If you're an AI agent and you're not sure whether a change is "documentation-wor
   (`.github/agents/*.agent.md`, `tools`) also emit a native agent file *next to*
   their old rule/instruction output; both scanners read `x.agent.md` as agent `x`.
 
-### 46. Backend Dependencies Are Locked in `backend/constraints.txt`
+### 46. Backend Dependencies Are Locked
 
 - **`backend/constraints.txt` is the committed dependency lock** for the
   backend's runtime *and* `dev` extras, transitive dependencies included. It is

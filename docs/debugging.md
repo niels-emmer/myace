@@ -577,7 +577,7 @@ even though the tests themselves pass.
 versions and is generated from `pyproject.toml`. Changing one without
 regenerating the other leaves them out of sync — a dependency bump that would
 otherwise silently reach production unpinned. See
-[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked-with-a-committed-constraints-file).
+[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked).
 
 **Fix:** install `pip-tools` once (`pip install pip-tools`) and run
 `scripts/compile_backend_lock.sh` from the repo root, then commit the updated
