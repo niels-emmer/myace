@@ -335,13 +335,19 @@ fi
 
 if [ "$STEP_FRONTEND" -eq 1 ]; then
   say "Rebuilding the frontend image"
-  dc up -d --build frontend
+  # Build, then start only this service. `up --build` recomputes the whole
+  # project's dependencies and can rebuild/recreate services this change never
+  # touched (how a frontend-only deploy once rebuilt the backend). `--no-deps`
+  # keeps `up` to the one container.
+  dc build frontend
+  dc up -d --no-deps frontend
 fi
 
 if [ "$STEP_MCP" -eq 1 ]; then
   if docker inspect myace-mcp >/dev/null 2>&1; then
     say "Rebuilding the mcp image"
-    dc --profile mcp up -d --build mcp
+    dc --profile mcp build mcp
+    dc --profile mcp up -d --no-deps mcp
   else
     say "mcp is not deployed on this host; skipping its rebuild"
   fi

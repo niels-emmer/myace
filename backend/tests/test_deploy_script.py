@@ -100,6 +100,30 @@ def test_dependency_or_image_changes_rebuild_the_backend(tmp_path: Path, path: s
     assert steps["backend restart"] is True
 
 
+def test_single_service_rebuilds_build_then_up_no_deps() -> None:
+    """The frontend/mcp steps build one image and start only that container.
+
+    `up -d --build` recomputes the whole project's dependencies and can
+    rebuild/recreate services the change never touched — exactly the
+    frontend-only-deploy incident docs/deployment.md warns about. This is a
+    source-level guard so a future edit can't quietly reintroduce it. Comments
+    are stripped first so prose mentioning the anti-pattern can't satisfy or
+    defeat the checks.
+    """
+    code = "\n".join(
+        line for line in SCRIPT.read_text().splitlines() if not line.lstrip().startswith("#")
+    )
+
+    for service, invocation in (("frontend", "dc"), ("mcp", "dc --profile mcp")):
+        assert f"{invocation} build {service}" in code
+        assert f"{invocation} up -d --no-deps {service}" in code
+        assert f"{invocation} up -d --build {service}" not in code
+
+    # The compose-files-changed branch is meant to apply the whole stack; leave
+    # its bare `up -d` (no service, no --build) in place.
+    assert any(line.strip() == "dc up -d" for line in code.splitlines())
+
+
 def test_pack_content_restarts_and_reconciles(tmp_path: Path) -> None:
     steps = _steps(_plan(tmp_path, ["collections/additional/aws/AGENTS.md"]))
 
