@@ -124,7 +124,7 @@ classify() {
   local count
   count="$(grep -c . <<<"$FILES" || true)"
 
-  has '^backend/(Dockerfile|pyproject\.toml)$' && STEP_BACKEND_BUILD=1
+  has '^backend/(Dockerfile|pyproject\.toml|constraints\.txt)$' && STEP_BACKEND_BUILD=1
   # The backend source is bind-mounted, so code needs a restart, not an image
   # build; collections/ is mounted too and new packs seed on boot.
   has '^backend/(app/|alembic/|alembic\.ini)|^collections/' && STEP_BACKEND_RESTART=1
@@ -143,7 +143,7 @@ classify() {
   has '^\.env\.example$' && WARN_ENV=1
 
   echo "Deploy plan: $(git rev-parse --short "$1") -> $(git rev-parse --short "$2") ($count changed files)"
-  plan_line "$STEP_BACKEND_BUILD" "backend image rebuild" "$(sample '^backend/(Dockerfile|pyproject\.toml)$')"
+  plan_line "$STEP_BACKEND_BUILD" "backend image rebuild" "$(sample '^backend/(Dockerfile|pyproject\.toml|constraints\.txt)$')"
   plan_line "$STEP_BACKEND_RESTART" "backend restart" "$(sample '^backend/(app/|alembic/|alembic\.ini)|^collections/')"
   plan_line "$STEP_MIGRATE" "alembic upgrade head" "$(sample '^backend/alembic/versions/')"
   plan_line "$STEP_FRONTEND" "frontend image rebuild" "$(sample '^frontend/')"

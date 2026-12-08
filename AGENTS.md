@@ -1672,3 +1672,31 @@ If you're an AI agent and you're not sure whether a change is "documentation-wor
   Cursor (`.cursor/agents/*.md`, `readonly`) and Copilot CLI
   (`.github/agents/*.agent.md`, `tools`) also emit a native agent file *next to*
   their old rule/instruction output; both scanners read `x.agent.md` as agent `x`.
+
+### 46. Backend Dependencies Are Locked in `backend/constraints.txt`
+
+- **`backend/constraints.txt` is the committed dependency lock** for the
+  backend's runtime *and* `dev` extras, transitive dependencies included. It is
+  generated with `pip-compile --all-extras --strip-extras pyproject.toml` via
+  `scripts/compile_backend_lock.sh`; **never hand-edit it.**
+- **`backend/Dockerfile` and both backend CI jobs install through it** —
+  `pip install -e . -c constraints.txt` (image) and
+  `pip install -e ".[dev]" -c constraints.txt` (CI). Keep those in step with
+  each other and with the lock. `-c` (not `-r`) is deliberate: the install set
+  still comes from `pyproject.toml`, the lock only pins the versions, so an
+  editable install and `.[dev]` both keep working.
+- **Any change to `backend/pyproject.toml`'s dependencies regenerates the lock
+  in the same PR.** The `Backend (lockfile drift)` CI job runs
+  `scripts/compile_backend_lock.sh` and fails if `git status` shows the file
+  changed (or missing), so a forgotten refresh is caught in review. Because
+  pip-compile reads the existing lock, it only moves a pin the new range
+  actually forces — the check does not wobble as new versions release.
+- **Dependabot's backend PRs will need this.** They bump the ranges in
+  `backend/pyproject.toml`; run `scripts/compile_backend_lock.sh` and commit
+  the result in that PR, or the drift job is red. `.github/dependabot.yml`
+  itself needs no change — its `/backend` pip entry still tracks
+  `pyproject.toml`, and `constraints.txt` is not a Dependabot manifest.
+- **The lock does not cover everything the image runs:** the base image
+  (`FROM python:X-slim`) and the `apt-get` system packages are outside it, and
+  the build backend (`setuptools`) resolves freely. Reproducible means the
+  Python package set, not the whole image.

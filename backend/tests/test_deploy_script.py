@@ -92,7 +92,7 @@ def test_migration_is_planned_and_restarts_the_backend(tmp_path: Path) -> None:
     assert steps["backend restart"] is True
 
 
-@pytest.mark.parametrize("path", ["backend/Dockerfile", "backend/pyproject.toml"])
+@pytest.mark.parametrize("path", ["backend/Dockerfile", "backend/pyproject.toml", "backend/constraints.txt"])
 def test_dependency_or_image_changes_rebuild_the_backend(tmp_path: Path, path: str) -> None:
     steps = _steps(_plan(tmp_path, [path]))
 

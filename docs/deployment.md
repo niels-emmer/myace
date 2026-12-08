@@ -313,7 +313,7 @@ target:
 
 | Changed | Step |
 |---|---|
-| `backend/Dockerfile`, `backend/pyproject.toml` | rebuild the backend image |
+| `backend/Dockerfile`, `backend/pyproject.toml`, `backend/constraints.txt` | rebuild the backend image |
 | `backend/app/`, `backend/alembic/`, `collections/` | restart the backend (source and packs are bind-mounted; new packs seed on boot) |
 | any backend run | `alembic upgrade head`, a no-op when nothing is pending |
 | `frontend/` (not tests or docs) | rebuild the frontend image |
@@ -348,6 +348,35 @@ Safety properties worth knowing:
 Set `COMPOSE_FILES` if you do not use the `docker-compose.prod.yml` layer, and
 `--site-url` (or `FRONTEND_BASE_URL` in `.env`) for the post-deploy smoke test
 of the public pack list and, when deployed, the MCP server.
+
+### Rebuilding one service without touching the rest
+
+`docker compose ... up -d --build` recomputes the whole project's dependencies
+and can recreate (or rebuild) services you did not mean to touch. To rebuild
+and restart only the frontend — the common "new static build" case — build that
+image and start just that container:
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.prod.yml build frontend
+docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-deps frontend
+```
+
+`build frontend` builds only that service's image. `up -d --no-deps frontend`
+recreates only the `frontend` container and leaves `backend`, `postgres` and
+the rest running. Without `--no-deps`, `up` also starts the service's declared
+dependencies; with `--build` added to `up`, it rebuilds every service in the
+project — which is exactly how a frontend-only change ends up re-resolving and
+rebuilding the backend. The same pattern applies to any single service
+(`backend`, `mcp`).
+
+A backend rebuild is now reproducible: `backend/constraints.txt` pins every
+Python dependency (direct and transitive) to an exact version, and both the
+image and CI install through it (`pip install ... -c constraints.txt`). It is
+regenerated with `scripts/compile_backend_lock.sh` (see
+[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked-with-a-committed-constraints-file)).
+What the lock does **not** cover is the base image (`FROM python:X-slim`) and
+the OS packages installed with `apt-get` — those still move when their tag or
+package index does.
 
 ## Reconciling seeded packs after a content change
 
