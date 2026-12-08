@@ -371,6 +371,12 @@ Usage: `docker compose -f docker-compose.yml -f docker-compose.<layer>.yml up -d
   went `11.0.1` → `11.0.7` because a later advisory covered `11.0.0`–`11.0.6`.
   See
   [debugging.md](docs/debugging.md#a-dependabot-security-alert-on-a-transitive-frontend-dependency-wont-clear).
+- **Frontend TypeScript is capped at 6.0.x.** `typescript-eslint@8` peer-
+  requires `typescript >=4.8.4 <6.1.0`; TypeScript 7 (the Go-native
+  compiler) has no compatible release yet. `.github/dependabot.yml`
+  therefore ignores `typescript` `7.x` — remove that ignore only after
+  `typescript-eslint` supports TS 7. See
+  [debugging.md](docs/debugging.md#a-dependency-is-stuck-on-an-old-major-even-though-dependabot-keeps-running).
 
 ### 11. Artifact Response Serialization
 

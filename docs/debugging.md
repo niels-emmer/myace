@@ -365,6 +365,38 @@ again, check whether the failing PR is a major-version bump that should
 never have been grouped in the first place, rather than trying to patch
 around the peer-dependency error directly.
 
+## A dependency is stuck on an old major even though Dependabot keeps running
+
+**Symptom:** a package never gets an update PR. The Dependabot log says
+`Pull request #NN already exists for <package> with latest version <v>`, but
+`#NN` is closed and was never merged. Manually re-running Dependabot does
+not create a replacement.
+
+**Cause:** Dependabot treats its closed PR as still owning that update, so
+it will not recreate the branch or open a new PR until a *newer* release
+appears. This hit `typescript`: PR #117 bumped 5.9.3 → 7.0.2, failed
+`npm ci` because `typescript-eslint@8`'s peer range is
+`>=4.8.4 <6.1.0`, and was closed. Dependabot then never offered the
+compatible 6.0.x line, leaving the project on 5.9.3 indefinitely.
+
+**Fix:** bump the package by hand to the newest version inside the
+dependent tool's peer range — here `typescript@6.0.3` — and add an
+`ignore:` entry to `.github/dependabot.yml` for the unsupported major, so
+the incompatible release stops being re-proposed:
+
+```yaml
+    ignore:
+      - dependency-name: "typescript"
+        versions:
+          - "7.x"
+```
+
+Remove the ignore once `typescript-eslint` ships TypeScript 7 support
+(TS 7 is the Go-native compiler; its stable programmatic compiler API is
+the missing piece, expected in 7.1). Verify the manual bump with
+`npm run build`, `npm run lint` and `npx vitest run` — the lockfile diff
+should only touch that package.
+
 ## Tailwind CSS 4 uses a separate PostCSS plugin and renamed several utilities
 
 **Symptom:** after upgrading `tailwindcss` from 3 to 4, `npm run build` (and
