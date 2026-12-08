@@ -34,6 +34,15 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(frontend)"
+    # TypeScript 7.x (the Go-native compiler) is unsupported by
+    # typescript-eslint 8.x, whose peer range is `>=4.8.4 <6.1.0`. PR #117
+    # failed `npm ci` for exactly this reason and was closed; without this
+    # ignore, Dependabot re-proposes the incompatible major. Revisit once
+    # typescript-eslint ships TypeScript 7 support. See docs/debugging.md.
+    ignore:
+      - dependency-name: "typescript"
+        versions:
+          - "7.x"
     groups:
       frontend-deps:
         patterns:
