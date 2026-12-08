@@ -1677,8 +1677,16 @@ If you're an AI agent and you're not sure whether a change is "documentation-wor
 
 - **`backend/constraints.txt` is the committed dependency lock** for the
   backend's runtime *and* `dev` extras, transitive dependencies included. It is
-  generated with `pip-compile --all-extras --strip-extras pyproject.toml` via
-  `scripts/compile_backend_lock.sh`; **never hand-edit it.**
+  generated with `pip-compile --all-extras --strip-extras --no-header
+  --no-annotate pyproject.toml` (pip-tools 7.7.0) via
+  `scripts/compile_backend_lock.sh`; **never hand-edit it.** `--no-header` and
+  `--no-annotate` keep the file interpreter-independent: pip-compile's default
+  header records the generating Python version and its `# via` annotation lists
+  can differ between interpreters, either of which would change the file's
+  bytes — and redden the drift job with an unrelated-looking diff — when
+  regenerated on a different 3.12/3.13/3.14/3.15 Python even though every pin
+  is identical. The lock is therefore pure `name==version` lines, byte-stable
+  across interpreters.
 - **`backend/Dockerfile` and both backend CI jobs install through it** —
   `pip install -e . -c constraints.txt` (image) and
   `pip install -e ".[dev]" -c constraints.txt` (CI). Keep those in step with

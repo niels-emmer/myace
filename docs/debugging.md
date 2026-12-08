@@ -579,10 +579,11 @@ regenerating the other leaves them out of sync — a dependency bump that would
 otherwise silently reach production unpinned. See
 [AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked).
 
-**Fix:** install `pip-tools` once (`pip install pip-tools`) and run
-`scripts/compile_backend_lock.sh` from the repo root, then commit the updated
-`backend/constraints.txt` in the same PR. Never hand-edit the lock; if the
-regenerated diff looks wrong, fix the `pyproject.toml` ranges instead.
+**Fix:** install `pip-tools==7.7.0` once (match the version CI's drift job
+uses) and run `scripts/compile_backend_lock.sh` from the repo root, then
+commit the updated `backend/constraints.txt` in the same PR. Never hand-edit
+the lock; if the regenerated diff looks wrong, fix the `pyproject.toml` ranges
+instead.
 
 ## Restoring from a backup dump
 

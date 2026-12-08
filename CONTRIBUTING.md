@@ -63,7 +63,7 @@ build. After changing anything under `backend/pyproject.toml`'s `dependencies`
 or `dev` extras, regenerate it and commit it in the same PR:
 
 ```bash
-pip install pip-tools          # once
+pip install pip-tools==7.7.0   # once; match the version CI's drift job uses
 scripts/compile_backend_lock.sh
 ```
 
