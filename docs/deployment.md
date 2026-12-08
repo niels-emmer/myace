@@ -364,10 +364,11 @@ docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --no-deps 
 `build frontend` builds only that service's image. `up -d --no-deps frontend`
 recreates only the `frontend` container and leaves `backend`, `postgres` and
 the rest running. Without `--no-deps`, `up` also starts the service's declared
-dependencies; with `--build` added to `up`, it rebuilds every service in the
-project — which is exactly how a frontend-only change ends up re-resolving and
-rebuilding the backend. The same pattern applies to any single service
-(`backend`, `mcp`).
+dependencies. Adding `--build` to `up` with no service argument rebuilds every
+service in the project; with a service argument it rebuilds that service *and
+its dependencies* — so `up -d --build frontend` still reaches the backend.
+Either way, a frontend-only change ends up rebuilding and re-resolving the
+backend. The same pattern applies to any single service (`backend`, `mcp`).
 
 A backend rebuild is now reproducible: `backend/constraints.txt` pins every
 Python dependency (direct and transitive) to an exact version, and both the
