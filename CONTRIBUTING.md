@@ -54,6 +54,24 @@ pytest
 CI runs all of the above on every PR — see
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
+## Backend dependencies
+
+`backend/constraints.txt` locks the backend's exact Python package versions
+(runtime and the `dev` extra, transitive dependencies included), so the image
+and CI install the same versions instead of re-resolving ranges on every
+build. After changing anything under `backend/pyproject.toml`'s `dependencies`
+or `dev` extras, regenerate it and commit it in the same PR:
+
+```bash
+pip install pip-tools==7.7.0   # once; match the version CI's drift job uses
+scripts/compile_backend_lock.sh
+```
+
+The `Backend (lockfile drift)` CI job fails if the lock no longer matches
+`pyproject.toml`. Dependabot's backend PRs edit `pyproject.toml`, so they need
+the same regeneration before they go green. Never hand-edit the lock. See
+[AGENTS.md rule 46](AGENTS.md#46-backend-dependencies-are-locked).
+
 ## Conventions
 
 The full, authoritative list of repository conventions — typing rules,

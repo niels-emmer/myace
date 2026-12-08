@@ -15,8 +15,16 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 # Install runtime dependencies only — pytest/mypy/ruff/aiosqlite are test
 # tooling and have no business in the image that serves production traffic.
 # (Run the test suite from the host: `cd backend && pip install -e ".[dev]"`.)
-COPY pyproject.toml .
-RUN pip install --no-cache-dir -e .
+#
+# constraints.txt is the committed dependency lock (scripts/compile_backend_lock.sh
+# generates it, AGENTS.md rule 46). `-c` pins every direct and transitive
+# dependency to the exact version CI tests against, so a rebuild no longer
+# re-resolves pyproject's ranges onto whatever is newest that day. `-e .` keeps
+# the editable install the read-only bind mount in docker-compose.prod.yml
+# relies on. The file lists the `dev` extra's pins too; pip ignores constraints
+# for packages this runtime-only install does not request.
+COPY pyproject.toml constraints.txt .
+RUN pip install --no-cache-dir -e . -c constraints.txt
 
 # Copy application code
 COPY . .

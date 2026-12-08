@@ -562,7 +562,28 @@ compose ... up -d --build` (or just restart the container) once you're done
 iterating so the image itself picks up the new dependency for the next
 person who builds it. Don't forget the actual fix is the `pyproject.toml`
 change — the `pip install` inside the container is a dev-loop shortcut, not
-a substitute for it.
+a substitute for it. The image installs through the committed lock, so also
+run `scripts/compile_backend_lock.sh` and commit `backend/constraints.txt`
+(rule 46), or CI's lockfile-drift job fails.
+
+## CI's `Backend (lockfile drift)` check fails after a dependency change
+
+**Symptom:** a PR that edited `backend/pyproject.toml` (often a Dependabot
+bump) fails the `Backend (lockfile drift)` job with
+`backend/constraints.txt is stale` or `The backend dependency lock is missing`,
+even though the tests themselves pass.
+
+**Cause:** `backend/constraints.txt` pins the backend's exact Python package
+versions and is generated from `pyproject.toml`. Changing one without
+regenerating the other leaves them out of sync — a dependency bump that would
+otherwise silently reach production unpinned. See
+[AGENTS.md rule 46](../AGENTS.md#46-backend-dependencies-are-locked).
+
+**Fix:** install `pip-tools==7.7.0` once (match the version CI's drift job
+uses) and run `scripts/compile_backend_lock.sh` from the repo root, then
+commit the updated `backend/constraints.txt` in the same PR. Never hand-edit
+the lock; if the regenerated diff looks wrong, fix the `pyproject.toml` ranges
+instead.
 
 ## Restoring from a backup dump
 
