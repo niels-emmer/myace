@@ -28,9 +28,9 @@ A live instance runs at **[myace.macjuu.com](https://myace.macjuu.com)** —
 sign up and build your first setup in minutes, no setup required.
 
 MyACE ships with **30 starter packs** (4 starting points + 26 add-ons)
-plus **6 community-contributed add-ons**, holding **439 items** — 212 rules,
-136 skills, 73 agents, and 18 workflows — across
-**9 categories** and **223 tags**, and installs
+plus **7 community-contributed add-ons**, holding **446 items** — 218 rules,
+137 skills, 73 agents, and 18 workflows — across
+**10 categories** and **234 tags**, and installs
 to **12 target frameworks** (Claude Code, OpenCode, Cursor, Codex CLI,
 Copilot CLI, Cline, Windsurf, Aider, Continue, Goose, Amazon Q Developer,
 and pi.dev). You can start from scratch and build your own rules, import
@@ -199,11 +199,11 @@ model.
   Deployment, Enterprise AI Governance, Python Developer, TypeScript / Node
   Developer, Kubernetes Engineer, Accessibility, Observability & Incident
   Review, Privacy & Data Protection), so there's real, opinionated content to
-  build a first setup from on day one. Six highly-specialized add-ons
+  build a first setup from on day one. Seven highly-specialized add-ons
   (Scaleway Cloud Architect, iOS Developer, Android Developer, EU AI Act
-  Compliance, Go Developer, Rust Developer) ship as community-contributed
-  packs instead of starters, so the community shelf also starts with real
-  content. The whole set is fixed and code-reviewed in
+  Compliance, Go Developer, Rust Developer, CYD Macropad) ship as
+  community-contributed packs instead of starters, so the community shelf also
+  starts with real content. The whole set is fixed and code-reviewed in
   [`collections/`](collections/) — separate from user-published community
   packs, and not affected by them.
 

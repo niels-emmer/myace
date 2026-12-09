@@ -438,6 +438,17 @@ COMMUNITY_CONTRIBUTED_COLLECTIONS: dict[str, dict[str, PackMeta]] = {
                 "supply-chain checks."
             ),
         },
+        "cyd-macropad": {
+            "name": "CYD Macropad",
+            "category": "Tools & Devices",
+            "description": (
+                "For giving any agent a physical desk surface. Drives a CYD "
+                "(ESP32 touchscreen) over its REST/MCP API to show dashboards and "
+                "progress, push alerts, and ask the human yes/no or up-to-four-choice "
+                "questions with answer buttons — with offline-safe, timeout-aware "
+                "patterns for live sessions."
+            ),
+        },
     },
 }
 
