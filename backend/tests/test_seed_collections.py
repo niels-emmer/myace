@@ -502,6 +502,15 @@ COMMUNITY_ADDON_PACKS: dict[str, set[str]] = {
         "rust-builder",
         "rust-reviewer",
     },
+    "CYD Macropad": {
+        "CYD Macropad",
+        "Reach For The CYD When A Human Must Decide",
+        "Prefer The REST Mirror For Scripted Calls",
+        "Never Put Secrets Or Personal Data On The Screen",
+        "Degrade Gracefully When The Device Is Offline",
+        "Read The Screen Before You Change It",
+        "One Blocking Ask At A Time",
+    },
 }
 
 
