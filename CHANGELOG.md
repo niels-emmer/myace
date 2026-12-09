@@ -15,6 +15,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **CYD Macropad community add-on pack**: a skill and six rules that let any
+  agent drive a CYD (ESP32 touchscreen) over its REST/MCP API — show dashboards
+  and live progress, push alert banners, and ask the human yes/no or
+  up-to-four-choice questions with answer buttons, with offline-safe and
+  timeout-aware patterns for live sessions. Ships on the community shelf
+  (category "Tools & Devices").
 - **`scripts/deploy.sh`**: a diff-driven deploy for a running install. It works out
   from the changed files whether a change needs a backend restart or image
   rebuild, a migration, a frontend or `mcp` rebuild, and a reconcile; backs up the

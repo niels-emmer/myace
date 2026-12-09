@@ -195,8 +195,11 @@ if you fell behind. This is also the right pattern for a small control panel
 - **Message card** — a chat-like row you can update in place with no rebuild:
   ```sh
   cyd POST /api/screen '{"title":"Task","rows":[{"id":"note","type":"message","sender":"Claude","text":"Step 1 of 4…"}]}'
-  cyd PATCH /api/screen/row/note '{"value":"Step 2 of 4 — tests passing"}'
+  cyd PATCH /api/screen/row/note '{"value":"Step 2 of 4 — tests pass"}'
   ```
+  `row_update`'s `value` is capped at **24 chars** even on a `message` row, so
+  keep patched text short; for longer text, re-`set` the row with `screen_edit`
+  (or `screen_set`), whose `text` allows up to 120.
 
 `tone` is `ok` (green), `warn` (amber), `err` (red) or `muted` (grey).
 
