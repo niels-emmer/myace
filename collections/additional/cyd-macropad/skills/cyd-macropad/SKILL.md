@@ -212,9 +212,8 @@ set colours or coordinates — only typed rows.
 ]}
 ```
 
-Row types, in one line each (the device's `help section=rows` returns the
-same table live, so when unsure call `cyd POST /mcp '…help…'` or read it from
-the device):
+Row types, in one line each. For the live table, call the device's MCP `help`
+tool with `{"section":"rows"}` (there is no REST mirror of `help`):
 
 - **`status`** — a label/value line with a tone dot. With `entity`, the poller
   keeps the value current from the entity state. A tap emits an event.
