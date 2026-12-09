@@ -15,10 +15,12 @@ channel beside the chat: good for approving an action, choosing between
 options, watching a long task, and hands-on controls.
 
 The device **is** the server: there is no daemon, no account, and no runtime
-you have to keep alive. It speaks **MCP Streamable HTTP** at `POST /mcp` and a
-**REST mirror** at `/api/*`; both use one bearer token and expose the same 20
-tools. Prefer the REST mirror from a shell or script (see
-[Connecting](#connecting)). Everything a screen needs lives in one document —
+you have to keep alive. **MCP Streamable HTTP** at `POST /mcp` exposes the 20
+tools; a **REST mirror** at `/api/*` mirrors them — all but `help` — and adds a
+couple of script-only conveniences (`/api/alert` to list active alerts,
+`/api/events/wait` to block for the next tap). Both use one bearer token.
+Prefer the REST mirror from a shell or script (see [Connecting](#connecting)).
+Everything a screen needs lives in one document —
 a title, a theme and up to 8 typed rows. You never write pixels, colours or
 coordinates.
 

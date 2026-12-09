@@ -17,9 +17,11 @@ never as the only way to answer: if the device is offline, ask in chat.
 
 <!-- myace: priority=50 tags=cyd-macropad,rest,mcp -->
 
-The device exposes the same 20 tools over MCP (`POST /mcp`) and a thin REST
-mirror (`/api/*`). From a shell, a script, or any tool-calling loop, the REST
-mirror is the safer default: `curl -d '<json>'` sends `Content-Length`, while
+The device exposes 20 tools over MCP (`POST /mcp`); a thin REST mirror
+(`/api/*`) mirrors them — all but `help` — and adds a couple of script-only
+routes (`/api/alert` to list active alerts, `/api/events/wait` to block for the
+next tap). From a shell, a script, or any tool-calling loop, the REST mirror is
+the safer default: `curl -d '<json>'` sends `Content-Length`, while
 the embedded HTTP server rejects `Transfer-Encoding: chunked` with `501`, and
 some clients switch to chunked above ~975 bytes. Use MCP when the harness
 already speaks Streamable HTTP; otherwise use `/api/*`.
