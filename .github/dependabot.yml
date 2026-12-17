@@ -6,6 +6,15 @@ updates:
       interval: "weekly"
     commit-message:
       prefix: "chore(backend)"
+    # pytest-httpx 0.36.2 pins httpx==0.28.*, so httpx 0.29.x cannot be
+    # resolved alongside it. PR #254 failed with ResolutionImpossible for
+    # this reason; without this ignore, Dependabot re-proposes it every
+    # week. Revisit once pytest-httpx allows httpx 0.29. See
+    # docs/debugging.md.
+    ignore:
+      - dependency-name: "httpx"
+        versions:
+          - "0.29.x"
     groups:
       backend-deps:
         patterns:
