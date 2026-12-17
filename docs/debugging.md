@@ -397,6 +397,35 @@ the missing piece, expected in 7.1). Verify the manual bump with
 `npm run build`, `npm run lint` and `npx vitest run` — the lockfile diff
 should only touch that package.
 
+## Backend dependency PR fails with `ResolutionImpossible` because `pytest-httpx` pins `httpx`
+
+**Symptom:** a Dependabot backend-deps PR (e.g. #254) fails every backend job
+at install with
+`ERROR: ResolutionImpossible` — `pytest-httpx 0.36.2 depends on httpx==0.28.*`
+versus `The user requested (constraint) httpx==0.29.0` — and the
+`Backend (lockfile drift)` job regenerates a lock that still says
+`httpx==0.28.1`.
+
+**Cause:** `pytest-httpx`'s latest release (0.36.2) caps `httpx` at `0.28.*`.
+Grouping the `httpx` bump with the other backend packages makes the whole PR
+uninstallable even though the other bumps (`fastapi`, `pyotp`, `ruff`,
+`uvloop`) resolve fine.
+
+**Fix:** keep the other bumps, leave `httpx` at `0.28.1` in
+`backend/constraints.txt`, and add an ignore for the blocked line to
+`.github/dependabot.yml` (under the `/backend` pip entry):
+
+```yaml
+    ignore:
+      - dependency-name: "httpx"
+        versions:
+          - "0.29.x"
+```
+
+Regenerate the lock with `scripts/compile_backend_lock.sh` (pip-tools 7.7.0)
+and confirm it matches. Remove the ignore once `pytest-httpx` allows
+`httpx` 0.29.
+
 ## Tailwind CSS 4 uses a separate PostCSS plugin and renamed several utilities
 
 **Symptom:** after upgrading `tailwindcss` from 3 to 4, `npm run build` (and
