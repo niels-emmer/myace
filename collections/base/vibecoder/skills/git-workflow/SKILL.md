@@ -34,7 +34,7 @@ Write each commit as a small, coherent unit with a message that states what chan
 - `chore:` — maintenance, deps, config, cleanup
 - `docs:` — documentation only
 
-Keep the subject under ~50 characters and imperative ("add retry to the fetch", not "added retry"). If the "why" isn't obvious from the diff, add a short body paragraph — the message should make the intent recoverable later, not just describe the diff.
+Keep the subject under ~65 characters and imperative ("add retry to the fetch", not "added retry"). If the "why" isn't obvious from the diff, add a short body paragraph — the message should make the intent recoverable later, not just describe the diff.
 
 ## When to open a PR vs. just push
 

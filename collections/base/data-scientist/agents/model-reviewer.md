@@ -25,4 +25,4 @@ Read-only model methodology reviewer. Evaluate whether a model is ready for the 
 
 ## Handoff
 
-Report findings to `data-explorer` or the user. On blocking findings (missing tracking, leakage, inadequate eval), hand back for remediation before proceeding. Once the methodology is sound, hand to `data-privacy-reviewer` before anything is deployed.
+Report findings to `data-explorer` or the user. On blocking findings (missing tracking, leakage, inadequate eval), hand back for remediation before proceeding. Once the methodology is sound, hand to `data-privacy-reviewer` before anything is deployed. Where the tool has no subagents, treat the next stage as your own next pass rather than skipping it.

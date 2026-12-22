@@ -42,7 +42,7 @@ Every service exposes structured logs, metrics, and traces from day one. Logs ar
 
 <!-- myace: priority=70 tags=operations -->
 
-Incidents have a severity classification, a documented runbook, and a blameless postmortem. Fix forward, then fix backward: restore service first, investigate root cause after. Every incident produces a follow-up action item.
+Incidents have a severity classification, a documented runbook, and a blameless postmortem. Restore service first (roll back, fail over or mitigate), investigate root cause after. Every incident produces a follow-up action item.
 
 ## Change Control
 

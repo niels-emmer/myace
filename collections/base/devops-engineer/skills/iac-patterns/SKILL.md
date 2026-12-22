@@ -18,7 +18,7 @@ Every time you write or modify IaC — a new resource, a module, a state change,
 
 1. **Remote state with locking.** State lives in a remote backend (Terraform) or a deployment stack (Bicep) with locking enabled. Local state is not acceptable for anything shared or persistent. Never commit state files.
 2. **Module structure.** Split by concern (networking, compute, data, identity), not by resource type. A module should encapsulate a deployable unit with a clear interface — inputs, outputs, and invariants — not a grab-bag of related resources.
-3. **Naming and tagging.** Every resource follows the project's naming convention and carries team + cost-center tags (see the `resource-naming` skill in the iac-expert collection for a template). Names are deterministic from inputs, not hand-assigned.
+3. **Naming and tagging.** Every resource follows the project's naming convention and carries team + cost-center tags (if the iac-expert add-on is composed, its `resource-naming` skill has a template). Names are deterministic from inputs, not hand-assigned.
 4. **Private by default.** Every resource starts network-isolated. No public IP, `0.0.0.0/0` ingress, or public bucket ACL without a documented exception.
 5. **Managed identity over secrets.** Use workload identity (Azure Managed Identity, AWS IAM roles, GCP Workload Identity Federation) over API keys or connection strings. Static secrets only when the target has no identity-federation option.
 6. **Plan review discipline.** Read the plan output before applying: does it create/destroy resources the task didn't ask for? Is the diff scoped to the change? A plan you haven't read is a plan you haven't approved.

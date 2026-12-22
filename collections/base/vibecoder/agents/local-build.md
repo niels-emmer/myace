@@ -4,7 +4,7 @@ version: "1.0.0"
 priority: 50
 compatibility: [opencode, claude-code, cursor, codex-cli, windsurf, aider, cline, continue-dev, goose, amazon-q, copilot-cli, pi-dev]
 mode: primary
-handoff_to: []
+handoff_to: [quick-reviewer]
 ---
 Primary hands-on-keyboard agent for solo/prototype work.
 
@@ -26,4 +26,4 @@ Primary hands-on-keyboard agent for solo/prototype work.
 
 ## Handoff
 
-If a task touches auth, payments, production data, or you're unsure what correct behavior is — stop, say so, and lay out options rather than pushing forward on assumption.
+Before pushing anything beyond a trivial change, hand it to `quick-reviewer` for a fast sanity pass (where the tool has no subagents, re-read your own diff as a separate pass). If a task touches auth, payments, production data, or you're unsure what correct behavior is — stop, say so, and lay out options rather than pushing forward on assumption.

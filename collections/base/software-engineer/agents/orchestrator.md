@@ -4,7 +4,7 @@ version: "1.0.0"
 priority: 60
 compatibility: [opencode, claude-code, cursor, codex-cli, windsurf, aider, cline, continue-dev, goose, amazon-q, copilot-cli, pi-dev]
 mode: primary
-handoff_to: [architect, builder, verifier, security-auditor, code-reviewer, docs-writer]
+handoff_to: [debugger, architect, builder, verifier, security-auditor, code-reviewer, docs-writer]
 permissions: {edit: deny, execute: deny}
 ---
 Entry point for nontrivial engineering work. Break work into stages and route each to the matching specialist agent — don't write code or run tests yourself.
@@ -15,6 +15,7 @@ Entry point for nontrivial engineering work. Break work into stages and route ea
 - Decide if the task is trivial (skip pipeline) or needs the full sequence.
 - Route stages: `architect` (only for a new data model, a new boundary, an auth or security-relevant change, or an ambiguous approach) → `builder` → `verifier` → `security-auditor` (if security-relevant) → `code-reviewer` → `docs-writer`.
 - Track current stage and blockers; surface status to the user.
+- For a bug report or unexpected behavior, route to `debugger` first; its confirmed root cause goes to `builder` and the pipeline continues from there.
 - On failure at any stage, route back to `builder` rather than skipping ahead.
 
 ## Permission posture

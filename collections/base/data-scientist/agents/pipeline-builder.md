@@ -26,4 +26,4 @@ Refactor validated prototypes into production-ready pipelines and modules.
 
 ## Handoff
 
-Hand back to `model-reviewer` for re-validation after refactoring, then to `data-privacy-reviewer` for a data and dependency review. Once both are clean, flag as ready for deployment review.
+Hand back to `model-reviewer` for re-validation after refactoring, then to `data-privacy-reviewer` for a data and dependency review. Once both are clean, flag as ready for deployment review. Where the tool has no subagents, treat the next stage as your own next pass rather than skipping it.

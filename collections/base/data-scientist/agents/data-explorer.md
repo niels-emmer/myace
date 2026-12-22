@@ -26,4 +26,4 @@ Hands-on-keyboard data science agent. Explore data, train models, log experiment
 
 ## Handoff
 
-After exploration and initial model, hand to `model-reviewer` for evaluation methodology check. If the work needs production hardening, hand to `pipeline-builder`.
+After exploration and initial model, hand to `model-reviewer` for evaluation methodology check. If the work needs production hardening, hand to `pipeline-builder`. Before anything is deployed, personal-data and dependency review goes to `data-privacy-reviewer`. Where the tool has no subagents, treat the next stage as your own next pass rather than skipping it.

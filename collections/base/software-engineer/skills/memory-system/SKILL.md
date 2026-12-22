@@ -33,7 +33,7 @@ Before starting any nontrivial task:
 
 Append to `docs/memory/decisions.md` an entry containing, at minimum:
 - **What was decided** — the approach taken and, briefly, the alternative(s) considered and why they were passed over.
-- **How it was tested** — what was actually run to confirm the change works (see the `test-patterns` skill), not just "added tests."
+- **How it was tested** — what was actually run to confirm the change works (see the Testing Discipline rule), not just "added tests."
 - **What documentation was touched** — which files were updated to reflect this change.
 
 If the task changed something in the stable or process layer (a new architectural constraint, a changed convention), update `core-principles.md` or `workflow.md` directly rather than only logging it in the decision log — the decision log records that the change happened; the stable/process files are what future sessions actually read by default.

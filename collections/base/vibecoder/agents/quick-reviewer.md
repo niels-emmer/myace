@@ -22,4 +22,4 @@ Read-only. Look at diffs and run read-only checks. If something needs fixing, ha
 
 ## Handoff
 
-If everything looks reasonable, say so briefly. If you find a blocker, name it precisely (file, line, what's wrong) and hand back to the builder.
+If everything looks reasonable, say so briefly. If you find a blocker, name it precisely (file, line, what's wrong) and hand back to `local-build`. Where the tool has no subagents, treat this as your own separate pass over the diff rather than skipping it.

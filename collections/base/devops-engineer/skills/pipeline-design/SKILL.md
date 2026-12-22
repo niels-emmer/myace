@@ -24,6 +24,7 @@ When designing or modifying a pipeline: a new workflow, a new environment, a cha
 6. **Secret injection.** Secrets are injected at deploy time from a secrets manager, scoped to the job that needs them. Never bake secrets into artifacts or pipeline config.
 7. **Caching and speed.** Cache dependencies and build layers where safe, but never cache in a way that makes builds non-reproducible. A pipeline nobody waits for is a pipeline that gets bypassed.
 8. **Failure visibility.** Pipeline failures page the right people with the right context. A red pipeline that nobody notices is worse than no pipeline.
+9. **Harden the pipeline itself.** Pin third-party actions/plugins to a full commit SHA, give the job token the least permissions it needs, and prefer short-lived OIDC credentials to cloud over stored keys. The pipeline holds the keys to production; treat changes to it as security-relevant.
 
 ## Expected output
 

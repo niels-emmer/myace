@@ -1,10 +1,84 @@
 {
   "rules": [
-    {"capability": "execute", "effect": "ask", "match": "terraform apply *"},
-    {"capability": "execute", "effect": "ask", "match": "terraform destroy *"},
-    {"capability": "execute", "effect": "ask", "match": "tofu apply *"},
-    {"capability": "execute", "effect": "ask", "match": "tofu destroy *"},
-    {"capability": "execute", "effect": "ask", "match": "pulumi up *"},
-    {"capability": "execute", "effect": "ask", "match": "pulumi destroy *"}
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "terraform apply *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "terraform destroy *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "tofu apply *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "tofu destroy *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "pulumi up *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "pulumi destroy *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "terragrunt apply *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "terragrunt destroy *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "kubectl apply *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "kubectl delete *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "helm install *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "helm upgrade *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "helm uninstall *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "aws cloudformation deploy *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "aws cloudformation delete-stack *"
+    },
+    {
+      "capability": "execute",
+      "effect": "ask",
+      "match": "az group delete *"
+    }
   ]
 }
