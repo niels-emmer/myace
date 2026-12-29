@@ -36,6 +36,21 @@ logger = logging.getLogger("myace")
 
 DEFAULT_SECRET_KEY = "change-me-to-a-random-64-char-string"
 
+# Transport-level request-body caps for app.core.body_limit.MaxBodySizeMiddleware
+# (wired below). Every route is capped by DEFAULT_REQUEST_BODY_MAX_BYTES unless
+# it has an explicit entry in the middleware's `limits` map. 1 MB is generous
+# for the JSON payloads this API actually accepts (a bulk-import of a whole
+# agent collection is the largest legitimate body) while still bounding the
+# unauthenticated auth entry points, which previously buffered an unbounded
+# body into memory (security review finding M-3). Per-route overrides:
+#   - POST /api/v1/demo/compile  → tighter 128 KB (its own dedicated cap)
+#   - POST /api/v1/collections/import → looser 10 MB (bulk artifact import)
+# frontend/nginx.conf declares a matching `client_max_body_size` so the
+# deployed edge limit is intentional and reviewable rather than inherited from
+# nginx's undeclared 1 MB default.
+DEFAULT_REQUEST_BODY_MAX_BYTES = 1024 * 1024
+BULK_IMPORT_REQUEST_BODY_MAX_BYTES = 10 * 1024 * 1024
+
 
 def looks_like_real_deployment() -> bool:
     """Whether the config has clearly been customised for a non-local

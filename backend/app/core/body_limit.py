@@ -1,16 +1,18 @@
-"""ASGI-level request body size cap for specific (method, path) routes.
+"""ASGI-level request body size cap, applied to every route by default.
 
 Starlette/FastAPI buffer and JSON-parse an entire request body before any
 route-level validation — including a Pydantic `field_validator` — ever
 runs. A size check inside a Pydantic model (as `app.api.demo`'s
 `DemoCompileRequest` originally had, alone) only rejects an oversized
 payload *after* the whole thing has already been read into memory. That
-gap matters specifically for `POST /demo/compile` (see
+gap matters most for `POST /demo/compile` (see
 `docs/adr/0011-public-demo-sandbox.md`): it's the one fully-public,
 unauthenticated route in this backend, so without a cap enforced at the
 transport layer, a client could send an arbitrarily large body with no
-in-memory ceiling before Pydantic ever gets a look at it — undermining the
-"bounded abuse surface" claim that route's own design rests on.
+in-memory ceiling before Pydantic ever gets a look at it. But the same
+gap applies to *any* route — including the unauthenticated auth entry
+points (`/auth/register`, `/auth/login`, …) and the bulk endpoints — so
+the cap is a **default for every route**, not a per-route opt-in.
 
 This middleware wraps the raw ASGI `receive()` callable (not
 `starlette.middleware.base.BaseHTTPMiddleware`, which itself needs
@@ -22,10 +24,14 @@ actual received bytes as they stream in, not `Content-Length` alone
 (which a client can omit, lie about, or which doesn't exist at all under
 chunked transfer encoding).
 
-Scoped to specific `(method, path)` pairs passed in by the caller — every
-other route is completely unaffected, matching the same
-don't-apply-globally pattern as `app.api.demo`'s per-route `slowapi` rate
-limiter (AGENTS.md rule 36).
+`default_max_bytes` is the cap for any `(method, path)` without an
+explicit `limits` entry; a per-route entry in `limits` always overrides
+it (tighter — e.g. the demo route's 128 KB — or, for a route that
+legitimately needs a larger body, looser — e.g. bulk-import). Passing
+`default_max_bytes=None` disables the default entirely, leaving only the
+explicit entries enforced (used by the unit tests that exercise the
+middleware in isolation; the app itself always wires a real default in
+`app/main.py`).
 """
 
 from starlette.responses import JSONResponse
@@ -33,19 +39,30 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 
 class MaxBodySizeMiddleware:
-    """Reject with 413 once a matched request's body exceeds its configured
-    byte cap, checked incrementally as chunks arrive."""
+    """Reject with 413 once a request's body exceeds its configured byte
+    cap, checked incrementally as chunks arrive.
 
-    def __init__(self, app: ASGIApp, limits: dict[tuple[str, str], int]) -> None:
+    A per-route cap from `limits` takes precedence; every other request is
+    capped by `default_max_bytes` (or not at all, when that is `None`)."""
+
+    def __init__(
+        self,
+        app: ASGIApp,
+        limits: dict[tuple[str, str], int] | None = None,
+        default_max_bytes: int | None = None,
+    ) -> None:
         self.app = app
-        self.limits = limits
+        self.limits = limits or {}
+        self.default_max_bytes = default_max_bytes
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         if scope["type"] != "http":
             await self.app(scope, receive, send)
             return
 
-        max_bytes = self.limits.get((scope["method"], scope["path"]))
+        max_bytes = self.limits.get(
+            (scope["method"], scope["path"]), self.default_max_bytes
+        )
         if max_bytes is None:
             await self.app(scope, receive, send)
             return
